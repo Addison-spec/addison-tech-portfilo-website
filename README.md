@@ -12,6 +12,11 @@ Live at https://addisontech.xo.je
 
 ## How the contact form works
 
+The form opens WhatsApp with the visitor's message already typed. That is set by
+`data-whatsapp` on the form in `site/index.html`.
+
+Without `data-whatsapp`, the form uses email:
+
 1. `site/js/main.js` sends the form to `contact.php` without reloading the page.
 2. `contact.php` checks the name, the message, and the email or phone number.
 3. It saves the message in `storage/`, which visitors cannot open.

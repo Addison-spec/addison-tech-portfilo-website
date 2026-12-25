@@ -17,7 +17,7 @@
   <link rel="apple-touch-icon" href="assets/img/icon-180.png?v=4">
   <link rel="preload" href="assets/fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/main.css?v=4">
-  <script src="js/main.js?v=4" defer></script>
+  <script src="js/main.js?v=5" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -164,7 +164,7 @@
     <section class="contact" id="contact">
       <div>
         <h2>Tell me what you need</h2>
-        <p>A few sentences is enough. WhatsApp is the fastest way to reach me.</p>
+        <p>A few sentences is enough. The form opens WhatsApp with your message ready to send.</p>
         <ul class="contact-list">
           <li><a href="https://wa.me/2347025066602" target="_blank" rel="noopener">WhatsApp 0702 506 6602</a></li>
           <li><a href="mailto:addisontech@yahoo.com">addisontech@yahoo.com</a></li>
@@ -174,7 +174,7 @@
         </ul>
       </div>
 
-      <form id="contact-form" action="contact.php" method="post">
+      <form id="contact-form" action="contact.php" method="post" data-whatsapp="2347025066602">
         <label for="name">Your name</label>
         <input id="name" name="name" type="text" autocomplete="name" maxlength="80" required>
 
@@ -189,7 +189,7 @@
           <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
         </div>
 
-        <button class="button" type="submit">Send message</button>
+        <button class="button" type="submit">Send on WhatsApp</button>
         <p class="form-status" id="form-status" role="status"></p>
       </form>
     </section>

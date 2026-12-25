@@ -62,8 +62,25 @@ sellButton.addEventListener('click', () => {
 const form = document.querySelector('#contact-form');
 const status = document.querySelector('#form-status');
 
+// to use email instead, remove data-whatsapp from the form in index.html
+function openWhatsApp(number) {
+  const data = new FormData(form);
+  const text = `Hello Addison Tech, my name is ${data.get('name')}.\n\n${data.get('message')}\n\nReach me on: ${data.get('reach')}`;
+  const link = `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+  const tab = window.open(link, '_blank');
+  if (tab) tab.opener = null;
+  else window.location.href = link;
+  status.classList.remove('is-error');
+  status.textContent = 'WhatsApp is opening. Press send there to finish.';
+}
+
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
+  if (form.dataset.whatsapp) {
+    openWhatsApp(form.dataset.whatsapp);
+    return;
+  }
+
   const button = form.querySelector('button');
   button.disabled = true;
   status.classList.remove('is-error');
