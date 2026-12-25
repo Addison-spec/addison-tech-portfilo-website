@@ -1,0 +1,5 @@
+upload-settings.txt
+site/config.php
+site/storage/*
+!site/storage/.htaccess
+*.zip
